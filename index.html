@@ -143,6 +143,8 @@
   .dir-count{text-align:center;color:var(--muted);font-size:13.5px;margin:20px 0 6px}
   .dir-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
   .titem{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;box-shadow:var(--shadow-sm);transition:.15s}
+  /* 89 test cards: skip layout and paint of the ones off screen (speed only, no visual change) */
+  .dir-list>.titem{content-visibility:auto;contain-intrinsic-size:auto 200px}
   .titem:hover{border-color:#cfe1f1;transform:translateY(-2px)}
   .titem .ti-main{flex:1;min-width:0}
   .titem .ti-name{font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;display:inline-block}
@@ -424,9 +426,11 @@
     var evs = ['pointerdown','keydown','scroll','touchstart','mousemove'];
     function cleanup(){ evs.forEach(function(ev){ window.removeEventListener(ev, load, {passive:true}); }); }
     evs.forEach(function(ev){ window.addEventListener(ev, load, {passive:true, once:true}); });
-    // Fallback: load on idle so bounces without interaction are still tracked.
-    if ('requestIdleCallback' in window) { requestIdleCallback(load, {timeout: 4000}); }
-    else { window.addEventListener('load', function(){ setTimeout(load, 2500); }); }
+    // Fallback: a few seconds after the page has loaded, on idle, so visits
+    // without any tap or scroll are still tracked, but the SDKs never compete
+    // with the first paint or the first tap.
+    function later(){ setTimeout(function(){ if ('requestIdleCallback' in window) requestIdleCallback(load, {timeout: 2000}); else load(); }, 3500); }
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
   })();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt=""

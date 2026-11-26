@@ -77,8 +77,17 @@
     }
   }
 
-  if (document.readyState === "complete") start();
-  else window.addEventListener("load", start);
+  // Starts on the first tap, scroll or key press, or a few seconds after the
+  // page has loaded, so the recorder never competes with the first paint.
+  var EVS = ["pointerdown", "keydown", "scroll", "touchstart"];
+  function kick() {
+    EVS.forEach(function (ev) { window.removeEventListener(ev, kick, { passive: true }); });
+    start();
+  }
+  EVS.forEach(function (ev) { window.addEventListener(ev, kick, { passive: true }); });
+  function later() { setTimeout(kick, 3500); }
+  if (document.readyState === "complete") later();
+  else window.addEventListener("load", later);
 })();
 
 
