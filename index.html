@@ -2106,7 +2106,10 @@ src="https://www.facebook.com/tr?id=4485931708352445&ev=PageView&noscript=1"/></
     /* Confirm payment server-side (verifies signature, registers the Crelio bill). One retry. */
     function confirmPaid(resp, attempt){
       sub.disabled=true; sub.innerHTML='<span class="bk-spin"></span> Confirming…';
-      fetch('/api/pay', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      /* 45 s limit. A confirm that times out is NOT sent again: the server may still be registering the
+         bill, and a second confirm at the same time could register it twice. The patient sees
+         "payment received, being registered" and the webhook / team finish it. */
+      fetch('/api/pay', {method:'POST',headers:{'Content-Type':'application/json'},signal:(window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(45000):undefined),body:JSON.stringify({
         action:'confirm',
         razorpay_order_id:resp.razorpay_order_id,
         razorpay_payment_id:resp.razorpay_payment_id,
@@ -2118,8 +2121,9 @@ src="https://www.facebook.com/tr?id=4485931708352445&ev=PageView&noscript=1"/></
         else if(attempt<1){ setTimeout(function(){ confirmPaid(resp, attempt+1); }, 1200); }
         else { paidPending({paymentId:resp.razorpay_payment_id}); }
       })
-      .catch(function(){
-        if(attempt<1){ setTimeout(function(){ confirmPaid(resp, attempt+1); }, 1500); }
+      .catch(function(e){
+        var late = e && (e.name==='TimeoutError' || e.name==='AbortError');
+        if(attempt<1 && !late){ setTimeout(function(){ confirmPaid(resp, attempt+1); }, 1500); }
         else { paidPending({paymentId:resp.razorpay_payment_id}); }
       });
     }
