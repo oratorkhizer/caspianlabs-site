@@ -2106,7 +2106,7 @@ src="https://www.facebook.com/tr?id=4485931708352445&ev=PageView&noscript=1"/></
     /* Confirm payment server-side (verifies signature, registers the Crelio bill). One retry. */
     function confirmPaid(resp, attempt){
       sub.disabled=true; sub.innerHTML='<span class="bk-spin"></span> Confirming…';
-      fetch('/api/pay', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      fetch('/api/pay', {method:'POST',headers:{'Content-Type':'application/json'},signal:(window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(20000):undefined),body:JSON.stringify({
         action:'confirm',
         razorpay_order_id:resp.razorpay_order_id,
         razorpay_payment_id:resp.razorpay_payment_id,

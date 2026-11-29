@@ -41,7 +41,7 @@ button:disabled{opacity:.6;cursor:wait}
   var o = new URLSearchParams(location.search).get('o') || '';
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function rs(n){return '₹' + Number(n).toLocaleString('en-IN');}
-  function api(b){return fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();});}
+  function api(b){return fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:(window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(20000):undefined)}).then(function(r){return r.json();});}
   function done(bill){
     box.innerHTML = '<div class="done"><div class="tick" aria-hidden="true">✓</div><h1>Payment received</h1>'
       + '<p class="sub">' + (bill ? 'Your booking is confirmed. Bill number <b>' + esc(bill) + '</b>.' : 'Your booking is being confirmed now.')
