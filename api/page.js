@@ -272,7 +272,7 @@ const TESTS = [
     related: ["t:hba1c-test-hyderabad", "p:comprehensive-diabetes-screening-hyderabad", "t:urine-routine-test-hyderabad", "p:full-body-checkup-hyderabad"]
   },
   {
-    slug: "cbc-test-hyderabad", name: "Complete Blood Count (CBC)", short: "CBC", price: 350, sample: "Blood", fasting: "no",
+    slug: "cbc-test-hyderabad", seoName: "CBC Test", name: "Complete Blood Count (CBC)", short: "CBC", price: 350, sample: "Blood", fasting: "no",
     desc: "CBC test in Hyderabad at ₹350: complete blood count covering haemoglobin, RBC, WBC and platelets. Same-day report on WhatsApp. Free home collection above ₹500.",
     about: [
       "The Complete Blood Count is the most commonly ordered blood test in medicine. It counts your red cells, white cells and platelets, and measures haemoglobin, screening for anaemia, infection, and many other conditions in one go.",
@@ -312,7 +312,7 @@ const TESTS = [
     related: ["t:kidney-function-test-hyderabad", "p:full-body-checkup-hyderabad", "t:cbc-test-hyderabad", "t:lipid-profile-test-hyderabad", "p:metabolic-wellness", "t:hbsag-test-hyderabad", "t:pt-inr-test-hyderabad"]
   },
   {
-    slug: "kidney-function-test-hyderabad", name: "Kidney Function Test (KFT)", short: "KFT", price: 400, sample: "Blood", fasting: "confirm",
+    slug: "kidney-function-test-hyderabad", seoName: "KFT Test", name: "Kidney Function Test (KFT)", short: "KFT", price: 400, sample: "Blood", fasting: "confirm",
     desc: "Kidney function test (KFT) in Hyderabad at ₹400: urea, creatinine and electrolytes (sodium, potassium, chloride). Same-day report. Free home collection above ₹500.",
     about: [
       "The KFT panel measures urea, creatinine and key electrolytes (sodium, potassium, chloride), the standard screen of how well your kidneys are filtering waste and balancing salts.",
@@ -342,8 +342,8 @@ const TESTS = [
     related: ["t:vitamin-d-test-hyderabad", "t:cbc-test-hyderabad", "t:ferritin-test-hyderabad"]
   },
   {
-    slug: "urine-routine-test-hyderabad", name: "Complete Urine Analysis (CUE)", short: "Urine Routine", price: 200, sample: "Urine", fasting: "no",
-    desc: "Complete urine examination (CUE) in Hyderabad at ₹200: screens urine infection, kidney problems and diabetes-related changes. Same-day report at Caspian Diagnostic Centre.",
+    slug: "urine-routine-test-hyderabad", seoName: "CUE Urine Test", name: "Complete Urine Analysis (CUE)", short: "Urine Routine", price: 200, sample: "Urine", fasting: "no",
+    desc: "Complete urine examination (CUE) in Hyderabad at ₹200: screens for urine infection, kidney problems and diabetes-related changes. Same-day report.",
     about: [
       "The complete urine examination checks your urine physically, chemically and under the microscope, screening for urinary infection, kidney disease, sugar in urine and more.",
       "It is quick, non-invasive and informative: burning urination, frequent urination, foul-smelling or cloudy urine, and routine diabetes checks are all common reasons to test."
@@ -412,7 +412,7 @@ const TESTS = [
     related: ["t:cbc-test-hyderabad", "p:womens-health-checkup-hyderabad", "t:vitamin-b12-test-hyderabad", "t:thalassemia-hba2-test-hyderabad"]
   },
   {
-    slug: "blood-group-test-hyderabad", name: "Blood Group Test (ABO & Rh)", short: "Blood Group", price: 160, sample: "Blood", fasting: "no",
+    slug: "blood-group-test-hyderabad", seoName: "Blood Group Test", name: "Blood Group Test (ABO & Rh)", short: "Blood Group", price: 160, sample: "Blood", fasting: "no",
     desc: "Blood group test in Hyderabad at ₹160: ABO and Rh typing with same-day certificate-ready report. Walk in any time, we're open 24/7.",
     about: [
       "ABO and Rh typing determines your blood group, needed for pregnancy records, surgery, blood donation, visa/travel documentation, and simply for everyone to know.",
@@ -442,7 +442,7 @@ const TESTS = [
     related: ["p:premium-health-checkup-men-hyderabad", "p:senior-citizen-health-checkup-hyderabad", "t:urine-routine-test-hyderabad", "t:testosterone-test-hyderabad"]
   },
   {
-    slug: "dengue-test-hyderabad", name: "Dengue Test (NS1, IgG & IgM)", short: "Dengue Profile", price: 2000, sample: "Blood", fasting: "no",
+    slug: "dengue-test-hyderabad", seoName: "Dengue Test", name: "Dengue Test (NS1, IgG & IgM)", short: "Dengue Profile", price: 2000, sample: "Blood", fasting: "no",
     desc: "Dengue test in Hyderabad at ₹2,000: NS1 antigen with IgG & IgM antibodies to detect dengue at any stage of fever. Urgent same-day reports; open 24/7.",
     about: [
       "Our dengue profile combines the NS1 antigen (positive in the first days of fever) with IgM and IgG antibodies (which rise later), so dengue can be detected whatever day of illness you test on.",
@@ -500,7 +500,7 @@ const TESTS = [
     slug: "ecg-test-hyderabad", seoName: "ECG Test", name: "ECG (Electrocardiogram)", short: "ECG", price: 250,
     sample: "Recording taken at our centre, about five minutes", fasting: "no", photo: "nurse",
     heroSub: "\u20B9250 \u00B7 Walk in any time, we are open 24/7 \u00B7 Tracing the same visit",
-    desc: "ECG test in Hyderabad at \u20B9250: a 12-lead electrocardiogram, taken in about five minutes at Caspian Diagnostic Centre, Vijay Nagar Colony. Open 24/7, no appointment needed.",
+    desc: "ECG test in Hyderabad at \u20B9250: a 12-lead ECG taken in about five minutes at Caspian Diagnostic Centre, Vijay Nagar Colony. Open 24/7, no appointment needed.",
     about: [
       "An ECG records the electrical activity of your heart through ten stickers placed on the chest, arms and legs. It takes about five minutes, nothing is injected, and you feel nothing at all.",
       "It is the first test done for chest pain, palpitations and breathlessness, and the standard heart check before surgery, before starting at a gym, and for many employment and visa fitness certificates. It shows rhythm problems, evidence of a previous heart attack, and strain on the heart muscle.",
@@ -519,7 +519,7 @@ const TESTS = [
     slug: "2d-echo-test-hyderabad", seoName: "2D Echo Test", name: "2D Echocardiogram (2D Echo)", short: "2D Echo", price: 1200,
     sample: "Ultrasound scan of the heart, done at our centre", fasting: "no", photo: "echo",
     heroSub: "\u20B91,200 \u00B7 Done by our cardiologist \u00B7 Explained to you the same visit",
-    desc: "2D Echo in Hyderabad at \u20B91,200 at Caspian Diagnostic Centre, Vijay Nagar Colony, performed by cardiologist Dr Sayyed Muzammil. A Heart Health Check package at \u20B9999 covers this echo with an ECG and his consultation.",
+    desc: "2D Echo test cost in Hyderabad: \u20B91,200, done by cardiologist Dr Sayyed Muzammil. The \u20B9999 Heart Health Check covers this echo, an ECG and his consultation.",
     about: [
       "A 2D echocardiogram is an ultrasound scan of the heart. A probe is moved across your chest with gel, and the heart is watched beating on screen: the four chambers, the four valves, the thickness of the muscle and the sac around it.",
       "Its single most useful number is the ejection fraction, the percentage of blood the main pumping chamber pushes out with each beat. That is the measurement that separates breathlessness caused by the heart from breathlessness caused by the lungs, weight or anaemia, and it is what heart-failure treatment is adjusted against.",

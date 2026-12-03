@@ -21,7 +21,7 @@ const PRICE = 2500;
 const TAT = "3 hours";
 const HERO_PHOTO = "lab";
 const NAME = "Major Surgical Profile";
-const DESC = "Major surgical profile (pre-operative tests) in Hyderabad at ₹2,500, report in 3 hours, day or night. CBC, ESR, LFT, urea, creatinine, electrolytes, RBS, PT/INR, BT/CT, HIV, HBsAg, HCV, blood group, TSH, ECG and chest X-ray. Caspian Diagnostic Centre, Vijay Nagar Colony, open 24/7.";
+const DESC = "All 16 tests: CBC, ESR, LFT, urea, creatinine, electrolytes, RBS, PT/INR, BT/CT, HIV, HBsAg, HCV, blood group, TSH, ECG, chest X-ray. Report in 3 hours, 24/7.";
 
 // [test, why the surgical team wants it]
 const TESTS = [
@@ -172,7 +172,7 @@ ${faqBlock(FAQS)}
 ${side}</div>`;
 
   return pageShell({
-    title: `Surgical Profile Test Price in Hyderabad: ${inr(PRICE)} | Report in 3 Hours | Caspian Labs`,
+    title: `Surgical Profile Test List and Price, ${inr(PRICE)} | Caspian Labs`,
     desc: DESC,
     canonical: URL,
     breadcrumbHtml: `<a href="/">Home</a> › <a href="/packages">Health Packages</a> › Surgical Profile`,

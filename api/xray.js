@@ -169,8 +169,8 @@ try{if(window.gtag)gtag('event','xray_share',{item:u})}catch(_){}});
 function viewsLabel(n) { return typeof n === "string" ? "Series" : n === 1 ? "1 view" : n + " views"; }
 
 function renderXray() {
-  const title = "X-ray Price List in Hyderabad, from ₹350 | Caspian Labs";
-  const desc = "Digital X-ray prices in Hyderabad: chest X-ray ₹350, knee, spine, hip, hand, foot and 63 more from ₹350. Radiologist report the same day on WhatsApp. Walk in, Vijay Nagar Colony.";
+  const title = "X-ray Price List in Hyderabad: ₹350–₹1,200 | Caspian Labs";
+  const desc = "Prices for 63 digital X-rays in Hyderabad: chest, knee, spine, hand, foot, neck and more. One view ₹350, two views ₹600. Walk in; same-day report on WhatsApp.";
 
   const rows = GROUPS.map(([g, tests]) => `<h3 class="xg">${esc(g)}</h3>
 <ul class="xl">${tests.map(t => rowHtml(t, true)).join("")}</ul>`).join("\n");
@@ -256,8 +256,12 @@ function renderPart(slug) {
   const url = BASE + "/x-ray/" + slug;
   const tests = p.codes.map(c => BY_CODE[c]);
   const from = Math.min(...tests.map(t => t[4]));
-  const title = `${p.seoName || p.name} Price in Hyderabad, from ${inr(from)} | Caspian Labs`;
-  const desc = `${p.seoName || p.name} in Hyderabad from ${inr(from)} at Caspian Diagnostic Centre, Vijay Nagar Colony. ${tests.length > 1 ? tests.length + " views and prices, what" : "What"} it shows, how to prepare. Radiologist report the same day on WhatsApp.`;
+  const to = Math.max(...tests.map(t => t[4]));
+  // Price range first: the searches are "<part> x ray price/cost". En dash only in the number range.
+  const range = from === to ? inr(from) : inr(from) + "–" + inr(to);
+  const longTitle = `${p.seoName || p.name} Price in Hyderabad: ${range} | Caspian Labs`;
+  const title = longTitle.length <= 60 ? longTitle : `${p.seoName || p.name} Price: ${range} | Caspian Labs`;
+  const desc = `${p.seoName || p.name} price in Hyderabad: ${from === to ? inr(from) : inr(from) + " to " + inr(to) + " for " + tests.length + " views"}. What ${tests.length > 1 ? "each view" : "it"} shows, how to prepare. Walk in; same-day report on WhatsApp.`;
   const faqs = p.faqs.concat([
     [`How much does a ${p.name.toLowerCase()} cost at Caspian?`, tests.map(t => `${t[1]}: ${inr(t[4])}`).join("; ") + "."],
     ["Do I need an appointment, and when is the report ready?", "No appointment is needed; walk in with your prescription. A radiologist reports the X-ray the same day and the report is sent to you on WhatsApp. The printed film is included."]
