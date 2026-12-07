@@ -1,0 +1,86 @@
+/* Premium layer (Dec 2026). Loaded last on every page by scripts/premium.mjs.
+   Identity stays as in the design registry (Caspian blue, coral). This file only raises craft:
+   a real typeface instead of the Windows system font, calmer labels, a nav that never wraps,
+   quieter shadows, line icons instead of emoji. Remove the link tag to roll back. */
+:root{
+  --pf:'Geist',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --line:#e6edf3;
+  --shadow:0 1px 2px rgba(16,40,60,.05),0 18px 40px -22px rgba(16,40,60,.22);
+  --shadow-sm:0 1px 2px rgba(16,40,60,.05),0 8px 22px -16px rgba(16,40,60,.20);
+}
+html body{font-family:var(--pf);font-feature-settings:"ss01","tnum" 0;text-rendering:optimizeLegibility;-moz-osx-font-smoothing:grayscale;letter-spacing:-.004em}
+html body button,html body input,html body select,html body textarea{font-family:inherit}
+html body h1,html body h2,html body h3,html body h4{font-family:var(--pf);font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+html body h1{letter-spacing:-.038em;line-height:1.08}
+html body p,html body li{text-wrap:pretty}
+html body ::selection{background:#0A5C9E;color:#fff}
+html body :focus-visible{outline:2px solid #0A5C9E;outline-offset:3px;border-radius:6px}
+
+/* Section labels: sentence case with a coral dot, not tracked capitals (registry rule 8) */
+html body .eyebrow{text-transform:none;letter-spacing:-.005em;font-size:14px;font-weight:600;color:#ad4c3f;display:inline-flex;align-items:center;gap:8px}
+html body .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#F25C54;flex:0 0 7px}
+html body .center .eyebrow,html body .eyebrow.center{justify-content:center}
+
+/* Top bar: smaller, quieter */
+html body .topbar{font-size:12.5px;letter-spacing:.005em;background:#05345c}
+html body .topbar .sep{opacity:.22}
+html body .topbar .wrap{padding-top:7px;padding-bottom:7px}
+
+/* Nav: one line always. Between 641 and 1240px the links move into the drawer instead of wrapping */
+html body nav.links{gap:24px}
+html body nav.links a{white-space:nowrap;font-weight:500;font-size:14.5px;letter-spacing:-.01em}
+html body .nav .wrap{gap:20px}
+@media(max-width:1240px) and (min-width:641px){
+  html body nav.links{position:fixed;top:0;right:0;height:100vh;width:78%;max-width:340px;background:#fff;flex-direction:column;align-items:flex-start;padding:84px 30px;gap:6px;box-shadow:-10px 0 40px rgba(0,0,0,.12);transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility .3s;z-index:60}
+  html body nav.links.open{transform:translateX(0);visibility:visible}
+  html body nav.links a{padding:12px 0;width:100%;border-bottom:1px solid var(--line);font-size:16px}
+  html body .menu-btn{display:block;z-index:70}
+  html body nav.links a.nav-hosp{display:block;color:#0A5C9E;font-weight:600}
+}
+
+/* Buttons: confident weight, soft depth, no bounce */
+html body .btn{font-weight:600;letter-spacing:-.008em;transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease,border-color .2s ease}
+html body .btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(6,58,102,.28),0 6px 16px -8px rgba(6,58,102,.45)}
+html body .btn-primary:hover{transform:translateY(-1px)}
+html body .btn-ghost{border-width:1.5px}
+
+/* Cards and panels: hairline borders, long soft shadows */
+html body .card,html body .pkg,html body .titem,html body .faq-item,html body .feat,html body .optin{border-color:var(--line)}
+html body .sec h2{font-weight:600}
+html body .lead{font-size:17.5px;line-height:1.6}
+
+/* Line icons that replace emoji (inserted by scripts/premium.mjs as <i class=pi-xxx>) */
+i[class^="pi-"]{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;background:currentColor;-webkit-mask:var(--pi) center/contain no-repeat;mask:var(--pi) center/contain no-repeat;font-style:normal;flex:0 0 auto}
+.pi-pin{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E")}
+.pi-phone{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E")}
+.pi-clock{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+.pi-search{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")}
+.pi-mail{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3.5 6.5L12 13l8.5-6.5'/%3E%3C/svg%3E")}
+.pi-hosp{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4 21V7l8-4 8 4v14z'/%3E%3Cpath d='M12 9v6M9 12h6' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* emoji tiles that now hold a line icon: keep the tile, colour the icon */
+html body .ic i[class^="pi-"],html body .si i[class^="pi-"]{width:22px;height:22px;color:#0A5C9E}
+html body .si i[class^="pi-"]{width:18px;height:18px;color:#5b6b7a}
+
+@media (prefers-reduced-motion:reduce){html body .btn,html body .btn:hover{transition:none;transform:none}}
+
+/* more line icons (emoji replacements) */
+.pi-drop{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z'/%3E%3C/svg%3E")}
+.pi-micro{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 21h12M9 17h6M10 4l3 3-4 4-3-3zM13 7l2 2M9 11a6 6 0 0 0 8 6'/%3E%3Ccircle cx='16' cy='13' r='0.5'/%3E%3C/svg%3E")}
+.pi-flask{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 14h9'/%3E%3C/svg%3E")}
+.pi-cell{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='11' cy='11' r='1.3'/%3E%3Cpath d='M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2'/%3E%3C/svg%3E")}
+.pi-med{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M8 7c0-1.7 1.8-3 4-3s4 1.3 4 3-1.8 3-4 3-4 1.3-4 3 1.8 3 4 3 4 1.3 4 3'/%3E%3C/svg%3E")}
+.pi-xray{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M12 6v12M8.5 9c1.5-.7 2.5-.7 3.5 0 1-.7 2-.7 3.5 0M8 12.5c1.6-.7 2.6-.7 4 0 1.4-.7 2.4-.7 4 0M8.5 16c1.5-.6 2.5-.6 3.5 0 1-.6 2-.6 3.5 0'/%3E%3C/svg%3E")}
+.pi-chart{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v16h16'/%3E%3Cpath d='M7 15l4-4 3 3 5-6'/%3E%3C/svg%3E")}
+.pi-clip{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V3h6v1M9 10h6M9 14h6M9 18h3'/%3E%3C/svg%3E")}
+.pi-check{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.5 2.5L16 9.5'/%3E%3C/svg%3E")}
+.pi-target{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3C/svg%3E")}
+.pi-doc{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4.5 21a7.5 7.5 0 0 1 15 0M9 15v3a2 2 0 0 0 4 0M16 15.5v2'/%3E%3Ccircle cx='16' cy='18.5' r='1'/%3E%3C/svg%3E")}
+.pi-rupee{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10M7 8.5h10M7 4h3a4.5 4.5 0 0 1 0 9H7l7 7'/%3E%3C/svg%3E")}
+.pi-link{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/%3E%3C/svg%3E")}
+.pi-share{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/%3E%3C/svg%3E")}
+.pi-bldg{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4'/%3E%3C/svg%3E")}
+.pi-cal{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+.pi-map{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14'/%3E%3C/svg%3E")}
+.pi-lock{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+.pi-home{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6'/%3E%3C/svg%3E")}
+.pi-chat{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E")}

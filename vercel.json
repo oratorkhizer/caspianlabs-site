@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/inject-optin.mjs && node scripts/address-fix.mjs && node scripts/illustrations.mjs && node scripts/egfr-link.mjs && node scripts/surgical-profile.mjs",
+  "buildCommand": "node scripts/inject-optin.mjs && node scripts/address-fix.mjs && node scripts/illustrations.mjs && node scripts/egfr-link.mjs && node scripts/surgical-profile.mjs && node scripts/premium.mjs",
   "outputDirectory": "public",
   "redirects": [
     {
