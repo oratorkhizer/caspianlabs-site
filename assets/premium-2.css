@@ -13,4 +13,4 @@ html body .doc .av.av-photo{padding:0;overflow:hidden;background:#e8f0f7}
 html body .doc .av.av-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;border-radius:inherit}
 
 /* scroll story labels in sentence case */
-html body .t2r-skip,html body .t2r-hint,html body .t2r-eyebrow{text-transform:none;letter-spacing:.01em}
+html body .t2r-skip,html body .t2r-hint,html body .t2r-eyebrow{text-transform:none!important;letter-spacing:.01em!important}
