@@ -1,0 +1,8 @@
+/* Premium layer, second pass (8 Dec 2026): icon for the bulb, icon spacing in buttons, lone-card and heavy-heading fixes. */
+.pi-bulb{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E")}
+/* buttons on test and package pages that now carry a line icon */
+html body .btn i[class^="pi-"]{margin-right:6px;vertical-align:-.18em}
+/* audit fixes, 8 Dec 2026: no card left alone on its row, no 800-weight headings */
+@media(min-width:760px){html body :is(.pkgs,ul.hub) > :last-child:nth-child(3n+1):not(:only-child){grid-column:1/-1}}
+html body .hc-title{font-weight:600}
+@media(min-width:1000px){html body .doc-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}

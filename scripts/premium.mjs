@@ -8,11 +8,11 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const V = "1";
+const V = "2";
 const TAG =
   '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
   '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">' +
-  '<link rel="stylesheet" href="/assets/premium.css?v=' + V + '">';
+  '<link rel="stylesheet" href="/assets/premium.css?v=' + V + '"><link rel="stylesheet" href="/assets/premium-2.css?v=' + V + '">';
 const MARK = "/assets/premium.css";
 
 const ICONS = [
@@ -49,14 +49,18 @@ for (const f of readdirSync("public")) {
   h = swapIcons(h);
   writeFileSync(p, h);
 }
+const API_ICONS = { "1F4CD": "pin", "1F557": "clock", "1F4DE": "phone", "1F4AC": "chat", "1F4A1": "bulb" };
 for (const f of readdirSync("api")) {
   if (!f.endsWith(".js")) continue;
   const p = join("api", f);
-  let s = readFileSync(p, "utf8");
-  if (s.includes(MARK) || !s.includes("</head>")) continue;
-  s = s.split("</head>").join(TAG + "</head>");
-  writeFileSync(p, s);
-  apis++;
+  const before = readFileSync(p, "utf8");
+  let s = before;
+  if (!s.includes(MARK) && s.includes("</head>")) { s = s.split("</head>").join(TAG + "</head>"); apis++; }
+  // emoji written as \u{...} escapes in the page markup (after a tag or a middot only, so the
+  // text of WhatsApp messages is never touched)
+  s = s.replace(/(>|·\s{1,2})\\u\{(1F4CD|1F557|1F4DE|1F4AC|1F4A1)\}/g, (m, pre, code) => pre + "<i class=pi-" + API_ICONS[code] + " aria-hidden=true></i>");
+  s = s.replace(/(·\s{1,2})✉️/g, "$1<i class=pi-mail aria-hidden=true></i>");
+  if (s !== before) writeFileSync(p, s);
 }
 if (!existsSync("public/assets/premium.css")) throw new Error("premium: public/assets/premium.css missing");
 console.log("premium: tag added to " + pages + " pages and " + apis + " api files");
