@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const V = "3";
+const V = "4";
 const TAG =
   '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
   '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">' +
@@ -50,7 +50,28 @@ const DOCTOR_PHOTOS = {
   SM: [SB + "6a60c3ec3a641851840252e4/1784726605299-299744842.jpg", "Dr Sayyed Muzammil AK"],
   AK: ["https://www.caspianhealthcare.in/assets/2026b/doctors/dr-abdullah-kamlur.jpg", "Dr Abdullah Kamlur"],
   SA: [SB + "6a87c2003a641851840252f7/1787281920107-453697284.jpg", "Dr Mohammad Sameer Ahmed"],
+  IM: ["https://www.caspianhealthcare.in/assets/2026b/doctors/dr-mohammed-imran.jpg", "Dr Mohammed Imran"],
 };
+
+// Two doctors were missing from the home page cards: Dr Mohammad Sameer Ahmed (pulmonologist)
+// and Dr Mohammed Imran (neurosurgeon, walk-in clinic). Cards are added at build time, details as
+// printed on their caspianhealthcare.in profiles. Also sentence-cases one package line kept in capitals.
+const CAL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6"/><line x1="16" y1="2.5" x2="16" y2="6"/></svg>';
+const EXTRA_DOCS = [
+  ["SA", "https://www.caspianhealthcare.in/doctors/dr-sameer-ahmed", "Dr Mohammad Sameer Ahmed", "Pulmonologist", "About 10 years in practice", "https://www.eka.care/doctor/sameer-ahmed-1785177731", "Book appointment", true],
+  ["IM", "https://www.caspianhealthcare.in/doctors/dr-mohammed-imran", "Dr Mohammed Imran", "Neurosurgeon &amp; Spine Surgeon", "Walk in, Mon to Sat, 4 to 5 pm", "https://www.caspianhealthcare.in/doctors/dr-mohammed-imran", "See clinic hours", false],
+];
+function addMissingDoctors(html) {
+  const anchor = '\n    </div>\n    <div class="doc-all">';
+  if (!html.includes(anchor)) return html;
+  let cards = "";
+  for (const [ini, url, name, spec, exp, book, label, ext] of EXTRA_DOCS) {
+    if (html.includes(url + '"')) continue;
+    cards += '\n      <div class="doc">\n        <div class="av">' + ini + '</div>\n        <div class="dn"><a href="' + url + '" style="color:inherit">' + name + '</a></div>\n        <div class="ds">' + spec + '</div>\n        <div class="de">' + exp + '</div>\n        <div class="db"><a href="' + book + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + CAL + label + '</a></div>\n      </div>';
+  }
+  html = html.replace(anchor, cards + anchor);
+  return html.replace('"DR. AMREEN CONSULTATION CHARGE, SPIROMETRY/ LUNG FUNCTION TEST"', '"Dr Amreen consultation, spirometry (lung function test)"');
+}
 function addDoctorPhotos(html) {
   return html.replace(/<div class="av">([A-Z]{2})<\/div>/g, (m, ini) => {
     const p = DOCTOR_PHOTOS[ini];
@@ -65,7 +86,7 @@ for (const f of readdirSync("public")) {
   let h = readFileSync(p, "utf8");
   if (!h.includes(MARK) && h.includes("</head>")) { h = h.replace("</head>", TAG + "</head>"); pages++; }
   h = swapIcons(h);
-  h = addDoctorPhotos(h);
+  h = addDoctorPhotos(addMissingDoctors(h));
   writeFileSync(p, h);
 }
 const API_ICONS = { "1F4CD": "pin", "1F557": "clock", "1F4DE": "phone", "1F4AC": "chat", "1F4A1": "bulb" };

@@ -26,7 +26,7 @@ const BAND =
   '    <a href="' + PAGE + '" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;justify-content:space-between;' +
   'background:#eef5fb;border:1px solid #cfe1f0;border-left:6px solid #0A5C9E;border-radius:14px;padding:18px 22px;text-decoration:none;color:#152b3c">\n' +
   '      <span style="flex:1 1 320px">\n' +
-  '        <span style="display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0A5C9E">Surgery or admission coming up?</span>\n' +
+  '        <span style="display:block;font-size:13px;font-weight:700;color:#0A5C9E">Surgery or admission coming up?</span>\n' +
   '        <span style="display:block;font-size:20px;font-weight:700;margin:4px 0">Full pre-operative surgical profile, report in 3 hours</span>\n' +
   '        <span style="display:block;font-size:15px;color:#5b6b7a">16 tests including ECG and chest X-ray, done in one visit. Day or night, all 7 days.</span>\n' +
   '      </span>\n' +
