@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const V = "2";
+const V = "3";
 const TAG =
   '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
   '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">' +
@@ -40,6 +40,24 @@ function swapIcons(html) {
   }).join("");
 }
 
+// Doctor cards on the home page showed initials in a circle. They now show each doctor's real
+// photograph, the same files caspianhealthcare.in uses (Supabase bucket site-doctors and the
+// clinic site's own /assets). A card whose initials are not listed here keeps its initials.
+const SB = "https://gjpbiiqkvzysmdpioexk.supabase.co/storage/v1/object/public/site-doctors/";
+const DOCTOR_PHOTOS = {
+  KH: [SB + "6a5448278c9d8c6835830b00/1787432103831-88766899.jpg", "Dr Khizer Hussain Junaidy"],
+  AM: [SB + "6a6048fac06ffe2559fb889d/1787432117120-955633447.jpg", "Dr Amreen"],
+  SM: [SB + "6a60c3ec3a641851840252e4/1784726605299-299744842.jpg", "Dr Sayyed Muzammil AK"],
+  AK: ["https://www.caspianhealthcare.in/assets/2026b/doctors/dr-abdullah-kamlur.jpg", "Dr Abdullah Kamlur"],
+  SA: [SB + "6a87c2003a641851840252f7/1787281920107-453697284.jpg", "Dr Mohammad Sameer Ahmed"],
+};
+function addDoctorPhotos(html) {
+  return html.replace(/<div class="av">([A-Z]{2})<\/div>/g, (m, ini) => {
+    const p = DOCTOR_PHOTOS[ini];
+    return p ? '<div class="av av-photo"><img src="' + p[0] + '" alt="' + p[1] + '" width="64" height="64" loading="lazy" decoding="async"></div>' : m;
+  });
+}
+
 let pages = 0, apis = 0;
 for (const f of readdirSync("public")) {
   if (!f.endsWith(".html")) continue;
@@ -47,6 +65,7 @@ for (const f of readdirSync("public")) {
   let h = readFileSync(p, "utf8");
   if (!h.includes(MARK) && h.includes("</head>")) { h = h.replace("</head>", TAG + "</head>"); pages++; }
   h = swapIcons(h);
+  h = addDoctorPhotos(h);
   writeFileSync(p, h);
 }
 const API_ICONS = { "1F4CD": "pin", "1F557": "clock", "1F4DE": "phone", "1F4AC": "chat", "1F4A1": "bulb" };
