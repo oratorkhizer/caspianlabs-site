@@ -7,7 +7,17 @@
 // NOTE: keep the slug lists in api/sitemap.js in sync when adding/removing pages.
 // Prices are the real Crelio selling prices mirrored from the homepage TESTS array.
 
+import { PREOP_SURGERIES } from "./preop.js";
 const BASE = "https://www.caspianlabs.in";
+
+/* Share-card size tags (WhatsApp shows the full-width card when it knows the size). Sizes measured 13 Dec 2026. */
+function ogSizeTags(u) {
+  const s = String(u || "");
+  const d = s.includes("/storage/v1/object/public/caspianlabs/site/") ? [1600, 1067]
+    : s.includes("/illus/") ? [1400, 781]
+    : s.endsWith("/ogimage.png") ? [1200, 630] : null;
+  return d ? `<meta property="og:image:width" content="${d[0]}">\n<meta property="og:image:height" content="${d[1]}">` : "";
+}
 const PHONE_DISPLAY = "+91 90593 41154";
 const PHONE_TEL = "+919059341154";
 const WA = "https://wa.me/919059341154";
@@ -949,6 +959,7 @@ ${hreflangFor(canonical)}<meta property="og:type" content="website">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${ogImage || (BASE + "/ogimage.png")}">
+${ogSizeTags(ogImage || (BASE + "/ogimage.png"))}
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1055,7 +1066,7 @@ function commonFaqs(name, price, fasting, homeCollection) {
 const REVIEWERS = {
   pathology: { name: "Dr Raheel Raza", title: "MBBS, DCP (Gandhi), Consultant Pathologist" },
   cardiology: { name: "Dr Sayyed Muzammil AK", title: "Physician & Clinical Cardiologist (Non-Invasive)", url: "https://www.caspianhealthcare.in/doctors/dr-sayyed-muzammil" },
-  obesity: { name: "Dr Khizer Hussain Junaidy", title: "Diabetologist & Bariatric Physician", url: "https://www.caspianhealthcare.in/doctors/dr-khizer-hussain-junaidy" },
+  obesity: { name: "Dr Khizer Hussain Junaidy", title: "Diabetologist & Bariatric Physician", url: "https://www.caspianhealthcare.in/doctors/dr-khizer-hussain-junaidy", sameAs: ["https://www.wikidata.org/wiki/Q142132746", "https://www.linkedin.com/in/drkhizerjunaidy/", "https://www.drkhizerjunaidy.com/"] },
 };
 const REVIEWER_BY_SLUG = {
   "ecg-test-hyderabad": "cardiology",
@@ -1079,6 +1090,7 @@ function ldReviewed(slug, url, name) {
   if (!r) return null;
   const who = { "@type": "Physician", name: r.name, jobTitle: r.title };
   if (r.url) who.url = r.url;
+  if (r.sameAs) who.sameAs = r.sameAs;
   return { "@context": "https://schema.org", "@type": "MedicalWebPage", name, url, inLanguage: "en-IN", reviewedBy: who };
 }
 
@@ -1220,7 +1232,11 @@ function renderHub(kind) {
   const body = `<div class="card">
 ${photoFig(isTests ? "lab" : "team", isTests ? "Our laboratory in Vijay Nagar Colony" : "The Caspian team")}<p>${isTests ? "Every test below is done at our lab in Vijay Nagar Colony or collected from your home. Prices are the same online, at the centre and at home; the only extra is a ₹100 home-visit charge on orders below ₹500." : "Each package bundles the tests doctors ask for most often at a lower price than booking them one by one. Home collection is free on all packages above ₹500."} Tap a ${isTests ? "test" : "package"} for details, preparation and FAQs, then book and pay online in under a minute.</p>
 <ul class="hub">${li}</ul>
-${isTests ? `<p class="note" style="margin-top:18px">Looking for an X-ray? <a href="/x-ray">See prices for all 63 X-rays</a>, from ₹350 with a same-day radiologist report.</p>` : ""}
+${isTests ? `<p class="note" style="margin-top:18px">Looking for an X-ray? <a href="/x-ray">See prices for all 63 X-rays</a>, from ₹350 with a same-day radiologist report.</p>
+<p class="note" style="margin-top:12px">Need a blood gas? <a href="/tests/abg-test-hyderabad">ABG or VBG at ₹999</a>, open 24/7, result in about 20 minutes on our own analyser.</p>
+<p class="note" style="margin-top:12px">Before you book, read <a href="/blog/fasting-before-blood-test">fasting before a blood test, test by test</a> and <a href="/blog/what-does-hba1c-mean">what HbA1c means</a>.</p>` : `<h2>Tests before surgery</h2>
+<p>The <a href="/packages/surgical-profile-hyderabad">Major Surgical Profile (₹2,500, report in 3 hours, 24/7)</a> covers the tests most surgeons ask for. See the list for your operation:</p>
+<ul>${PREOP_SURGERIES.map(x => `<li><a href="/pre-op-tests/${x.slug}">${esc(x.title)}</a></li>`).join("")}</ul>`}
 <p style="margin-top:18px">Looking for something not listed? Our full menu has 1,400+ tests. <a href="/#all-tests">Search all tests</a> or <a href="${waLink("Hi Caspian Diagnostic Centre, I'm looking for a test: ")}" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p>
 </div>`;
   const ld = [

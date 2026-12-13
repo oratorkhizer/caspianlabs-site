@@ -362,7 +362,9 @@ function renderSurgery(s) {
   const waBook = waLink(`Hi Caspian Diagnostic Centre, I need pre-op tests before ${s.short}. My surgery/admission is on:`);
   const waRx = waLink(`Hi Caspian Diagnostic Centre, my surgeon has given me a list of tests before ${s.short}. I am sending a photo. Please tell me the total.`);
   const faqs = s.faqs.concat(COMMON_FAQS);
-  const desc = s.seoDesc || `Pre-operative tests before ${s.short} in Hyderabad: the full surgical profile at ₹2,500 with ECG and chest X-ray, report in 3 hours, open 24/7. Plus the extra tests surgeons often add. Caspian Diagnostic Centre, Vijay Nagar Colony.`;
+  // Search snippet: lead with the question people type ("what tests are done before ... surgery"), keep under 160 characters.
+  const desc = s.seoDesc || `Tests done before ${s.short}: CBC, LFT, kidney tests, PT/INR, HIV, HBsAg, ECG, chest X-ray and more. ₹2,500, report in 3 hours, open 24/7.`;
+  const shortTitle = s.short.split(" ").map(w => (w === "and" ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(" ");
 
   const addonRows = s.addons.map(([key, why]) => {
     const a = ADDONS[key];
@@ -413,7 +415,7 @@ ${faqBlock(faqs)}
 ${side}</div>`;
 
   return pageShell({
-    title: s.seoTitle || `${s.title} | Report in 3 Hours | Caspian Labs`,
+    title: s.seoTitle || `Tests Before ${shortTitle}: Full List | Caspian Labs`,
     desc,
     canonical: url,
     breadcrumbHtml: `<a href="/">Home</a> › <a href="${PROFILE_URL}">Surgical Profile</a> › ${esc(s.title.replace(/ in Hyderabad$/, ""))}`,

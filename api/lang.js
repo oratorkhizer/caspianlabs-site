@@ -43,6 +43,15 @@ const LANGS = { te, ur, hi };
 const ORDER = ["te", "ur", "hi"];
 
 const BASE = "https://www.caspianlabs.in";
+
+/* Share-card size tags (WhatsApp shows the full-width card when it knows the size). Sizes measured 13 Dec 2026. */
+function ogSizeTags(u) {
+  const s = String(u || "");
+  const d = s.includes("/storage/v1/object/public/caspianlabs/site/") ? [1600, 1067]
+    : s.includes("/illus/") ? [1400, 781]
+    : s.endsWith("/ogimage.png") ? [1200, 630] : null;
+  return d ? `<meta property="og:image:width" content="${d[0]}">\n<meta property="og:image:height" content="${d[1]}">` : "";
+}
 const PHONE_DISPLAY = "90593 41154";
 const PHONE_TEL = "+919059341154";
 const WA = "https://wa.me/919059341154";
@@ -240,6 +249,7 @@ ${hreflang}
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}/ogimage.png">
+${ogSizeTags(BASE + "/ogimage.png")}
 <meta property="og:locale" content="${code}_IN">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>${CSS}</style></head><body>

@@ -6,6 +6,15 @@
 // MAINTENANCE RULE: if the shell in api/page.js changes, mirror the change here.
 
 export const BASE = "https://www.caspianlabs.in";
+
+/* Share-card size tags (WhatsApp shows the full-width card when it knows the size). Sizes measured 13 Dec 2026. */
+function ogSizeTags(u) {
+  const s = String(u || "");
+  const d = s.includes("/storage/v1/object/public/caspianlabs/site/") ? [1600, 1067]
+    : s.includes("/illus/") ? [1400, 781]
+    : s.endsWith("/ogimage.png") ? [1200, 630] : null;
+  return d ? `<meta property="og:image:width" content="${d[0]}">\n<meta property="og:image:height" content="${d[1]}">` : "";
+}
 export const PHONE_DISPLAY = "+91 90593 41154";
 export const PHONE_TEL = "+919059341154";
 export const WA = "https://wa.me/919059341154";
@@ -119,6 +128,7 @@ export function pageShell({ title, desc, canonical, breadcrumbHtml, heroH1, hero
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${ogImage || (BASE + "/ogimage.png")}">
+${ogSizeTags(ogImage || (BASE + "/ogimage.png"))}
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

@@ -6,6 +6,15 @@
 // To publish a new article: add an object to ARTICLES, add its slug to sitemap.js.
 
 const BASE = "https://www.caspianlabs.in";
+
+/* Share-card size tags (WhatsApp shows the full-width card when it knows the size). Sizes measured 13 Dec 2026. */
+function ogSizeTags(u) {
+  const s = String(u || "");
+  const d = s.includes("/storage/v1/object/public/caspianlabs/site/") ? [1600, 1067]
+    : s.includes("/illus/") ? [1400, 781]
+    : s.endsWith("/ogimage.png") ? [1200, 630] : null;
+  return d ? `<meta property="og:image:width" content="${d[0]}">\n<meta property="og:image:height" content="${d[1]}">` : "";
+}
 const PHONE_DISPLAY = "+91 90593 41154";
 const PHONE_TEL = "+919059341154";
 const WA = "https://wa.me/919059341154";
@@ -195,6 +204,7 @@ function shell({ title, desc, canonical, crumbs, bodyHtml, ld }) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${BASE}/ogimage.png">
+${ogSizeTags(BASE + "/ogimage.png")}
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 ${ldTags}
@@ -265,7 +275,7 @@ ${a.body.map(blockHtml).join("\n")}
         "image": BASE + "/ogimage.png",
         "datePublished": a.date,
         "dateModified": a.date,
-        "author": { "@type": "Person", "name": "Dr Khizer Hussain Junaidy", "jobTitle": "Diabetologist & Bariatric Physician", "worksFor": { "@type": "MedicalBusiness", "name": "Caspian Diagnostic Centre" } },
+        "author": { "@type": "Person", "name": "Dr Khizer Hussain Junaidy", "jobTitle": "Diabetologist & Bariatric Physician", "url": "https://www.caspianhealthcare.in/doctors/dr-khizer-hussain-junaidy", "sameAs": ["https://www.wikidata.org/wiki/Q142132746", "https://www.linkedin.com/in/drkhizerjunaidy/", "https://www.drkhizerjunaidy.com/"], "worksFor": { "@type": "MedicalBusiness", "name": "Caspian Diagnostic Centre" } },
         "publisher": { "@type": "Organization", "name": "Caspian Diagnostic Centre", "logo": { "@type": "ImageObject", "url": BASE + "/ogimage.png" } },
         "mainEntityOfPage": url
       },
