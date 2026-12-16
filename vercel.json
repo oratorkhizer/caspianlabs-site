@@ -27,6 +27,7 @@
     { "source": "/tests/x-ray-hyderabad", "destination": "/x-ray", "permanent": true }
   ],
   "rewrites": [
+    {"source": "/sitemap", "destination": "https://caspianstudio.in/api/pages?h=caspianlabs.in&o=1"},
     { "source": "/sbx/gjpbiiqkvzysmdpioexk/:path*", "destination": "https://gjpbiiqkvzysmdpioexk.supabase.co/:path*" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/r/:t", "destination": "https://gjpbiiqkvzysmdpioexk.supabase.co/functions/v1/lab-report?t=:t" },
