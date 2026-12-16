@@ -1050,6 +1050,10 @@ const GUIDES = {
   [
    "/tools/fever",
    "Fever: which test, on which day"
+  ],
+  [
+   "/malaria",
+   "Malaria: the test and the full course"
   ]
  ],
  "typhoid-widal-test-hyderabad": [
@@ -1144,6 +1148,10 @@ const GUIDES = {
   [
    "/tools/ldl-cholesterol",
    "LDL calculator and your target"
+  ],
+  [
+   "/high-cholesterol",
+   "High cholesterol: your target and food"
   ]
  ],
  "homa-ir-test-hyderabad": [
@@ -1198,6 +1206,30 @@ const GUIDES = {
   [
    "/instructions/blood-thinners",
    "Living with a blood thinner"
+  ]
+ ],
+ "vitamin-d-test-hyderabad": [
+  [
+   "/vitamin-d-deficiency",
+   "Vitamin D: levels and how to take the sachet"
+  ]
+ ],
+ "troponin-test-hyderabad": [
+  [
+   "/heart-attack",
+   "Heart attack: signs and first steps"
+  ]
+ ],
+ "ecg-test-hyderabad": [
+  [
+   "/heart-attack",
+   "Heart attack: signs and first steps"
+  ]
+ ],
+ "stool-routine-test-hyderabad": [
+  [
+   "/loose-motions",
+   "Loose motions: what to do"
   ]
  ]
 };
