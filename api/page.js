@@ -1020,6 +1020,188 @@ function relatedBlock(refs) {
   if (!links.length) return "";
   return `<h2>Related tests &amp; packages</h2><div class="rel">${links.map(l => `<a href="${l.href}">${esc(l.label)}</a>`).join("")}</div>`;
 }
+// Plain guides on the clinic site that explain each result (16 December 2026).
+const GUIDES = {
+ "thyroid-profile-test-hyderabad": [
+  [
+   "/thyroid",
+   "Thyroid problems: symptoms and what TSH means"
+  ]
+ ],
+ "tsh-test-hyderabad": [
+  [
+   "/thyroid",
+   "Thyroid problems: symptoms and what TSH means"
+  ]
+ ],
+ "anti-tpo-test-hyderabad": [
+  [
+   "/thyroid",
+   "Thyroid problems: symptoms and what TSH means"
+  ]
+ ],
+ "dengue-test-hyderabad": [
+  [
+   "/dengue",
+   "Dengue: warning signs and platelets"
+  ]
+ ],
+ "malaria-test-hyderabad": [
+  [
+   "/tools/fever",
+   "Fever: which test, on which day"
+  ]
+ ],
+ "typhoid-widal-test-hyderabad": [
+  [
+   "/typhoid",
+   "Typhoid: why a blood culture is better than Widal alone"
+  ]
+ ],
+ "cbc-test-hyderabad": [
+  [
+   "/anaemia",
+   "Anaemia: causes and how to raise haemoglobin"
+  ],
+  [
+   "/tools/fib-4",
+   "FIB-4 liver score"
+  ]
+ ],
+ "ferritin-test-hyderabad": [
+  [
+   "/anaemia",
+   "Anaemia: causes and how to raise haemoglobin"
+  ]
+ ],
+ "thalassemia-hba2-test-hyderabad": [
+  [
+   "/anaemia",
+   "Anaemia: causes and treatment"
+  ]
+ ],
+ "serum-creatinine-test-hyderabad": [
+  [
+   "/creatinine",
+   "What your creatinine number means"
+  ],
+  [
+   "/tools/egfr",
+   "eGFR calculator"
+  ]
+ ],
+ "kidney-function-test-hyderabad": [
+  [
+   "/creatinine",
+   "What your creatinine number means"
+  ],
+  [
+   "/tools/egfr",
+   "eGFR calculator"
+  ]
+ ],
+ "blood-urea-test-hyderabad": [
+  [
+   "/creatinine",
+   "What your creatinine number means"
+  ]
+ ],
+ "uric-acid-test-hyderabad": [
+  [
+   "/uric-acid",
+   "High uric acid and gout: who needs treatment"
+  ]
+ ],
+ "urine-routine-test-hyderabad": [
+  [
+   "/urine-infection",
+   "Urine infection: what pus cells mean"
+  ]
+ ],
+ "urine-acr-test-hyderabad": [
+  [
+   "/diabetic-kidney-disease",
+   "Diabetic kidney disease"
+  ]
+ ],
+ "liver-function-test-hyderabad": [
+  [
+   "/jaundice",
+   "Jaundice: causes and danger signs"
+  ],
+  [
+   "/tools/fib-4",
+   "FIB-4 liver score"
+  ]
+ ],
+ "hba1c-test-hyderabad": [
+  [
+   "/tools/hba1c",
+   "HbA1c to average sugar"
+  ]
+ ],
+ "lipid-profile-test-hyderabad": [
+  [
+   "/tools/ldl-cholesterol",
+   "LDL calculator and your target"
+  ]
+ ],
+ "homa-ir-test-hyderabad": [
+  [
+   "/tools/homa-ir",
+   "HOMA-IR: normal range and limits"
+  ]
+ ],
+ "insulin-fasting-test-hyderabad": [
+  [
+   "/tools/homa-ir",
+   "HOMA-IR: normal range and limits"
+  ]
+ ],
+ "calcium-test-hyderabad": [
+  [
+   "/tools/corrected-calcium",
+   "Corrected calcium calculator"
+  ]
+ ],
+ "testosterone-test-hyderabad": [
+  [
+   "/pcos",
+   "PCOS: how it is diagnosed"
+  ]
+ ],
+ "amh-test-hyderabad": [
+  [
+   "/pcos",
+   "PCOS: how it is diagnosed"
+  ]
+ ],
+ "lh-test-hyderabad": [
+  [
+   "/pcos",
+   "PCOS: how it is diagnosed"
+  ]
+ ],
+ "prolactin-test-hyderabad": [
+  [
+   "/pcos",
+   "PCOS: how it is diagnosed"
+  ]
+ ],
+ "d-dimer-test-hyderabad": [
+  [
+   "/tools/wells-score",
+   "Wells score for a clot in the leg or lung"
+  ]
+ ],
+ "pt-inr-test-hyderabad": [
+  [
+   "/instructions/blood-thinners",
+   "Living with a blood thinner"
+  ]
+ ]
+};
+const guideNote = (slug) => GUIDES[slug] ? `<div class="note"><b>Understand your result:</b> ${GUIDES[slug].map(([u, t]) => `<a href="https://www.caspianhealthcare.in${u}">${esc(t)}</a>`).join(" · ")}</div>` : "";
 function sideCard({ price, priceNote, waText, ekaLink, homeCollection, book, extLink, extLabel, priceLabel }) {
   const wa = `<a class="btn btn-wa" href="${waLink(waText)}" target="_blank" rel="noopener">\u{1F4AC} Book on WhatsApp</a>`;
   const eka = ekaLink ? `<a class="btn btn-blue" href="${ekaLink}" target="_blank" rel="noopener">Book cardiologist slot</a>` : "";
@@ -1150,6 +1332,7 @@ ${t.photo === "xray" ? `<p class="note">Need a different X-ray? <a href="/x-ray"
 <h2>Frequently asked questions</h2>
 ${faqBlock(faqs)}
 ${relatedBlock(t.related)}
+${guideNote(t.slug)}
 <div class="note"><b>Already have this report?</b> <a href="/read-my-report">Read it here</a>: upload the PDF or a photo and see each value against its usual range. Nothing leaves your phone.</div>
 <div class="note">This page is for general information and is not a substitute for medical advice. Please discuss your reports with your doctor, you can consult our physicians at Caspian Healthcare.</div>
 ${reviewedHtml(t.slug)}
