@@ -59,7 +59,9 @@
     }
   }
 
-  function start() {
+  /* 21 December 2026: waits for a yes to the cookie question (consent.js). */
+  function start() { if (window.siteConsent) window.siteConsent(begin); }
+  function begin() {
     if (started || stopped) return;
     if (!allowed(location.pathname)) return;
     if (anyStopShown()) { stopped = true; return; }

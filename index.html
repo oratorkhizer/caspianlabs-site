@@ -413,7 +413,9 @@
   // Deferred loader: inject SDKs on first interaction or after idle.
   (function(){
     var loaded = false;
-    function load(){
+    /* 21 December 2026: Google and Meta are fetched only after the visitor says yes. */
+    function load(){ cleanup(); if (window.siteConsent) siteConsent(fetchSdks); }
+    function fetchSdks(){
       if (loaded) return; loaded = true;
       var ga = document.createElement('script'); ga.async = true;
       ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-MLC8586NC3';
@@ -421,7 +423,6 @@
       var fb = document.createElement('script'); fb.async = true;
       fb.src = 'https://connect.facebook.net/en_US/fbevents.js';
       document.head.appendChild(fb);
-      cleanup();
     }
     var evs = ['pointerdown','keydown','scroll','touchstart','mousemove'];
     function cleanup(){ evs.forEach(function(ev){ window.removeEventListener(ev, load, {passive:true}); }); }
@@ -433,10 +434,10 @@
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
   })();
 </script>
-<noscript><img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id=4485931708352445&ev=PageView&noscript=1"/></noscript>
 <style>/* identity pass 3 */.faq-list details.faq-item{border:0!important;border-top:1px dashed #c9d6e2!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}.faq-list details.faq-item>summary::before{content:'Q';display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:#F25C54;color:#fff;font-weight:800;font-size:.8rem;margin-right:12px;flex:none;vertical-align:middle}</style>
 <link rel="stylesheet" href="/assets/t2r.css?v=2">
+<style id="site-standards">/* readable text, skip link: NIC GIGW 3.0, 21 Dec 2026 */.std-skip{position:absolute;left:-9999px;top:0;z-index:100000;background:#fff;color:#12202f;padding:12px 18px;font-weight:600}.std-skip:focus{left:8px;top:8px}.std-choice{background:none;border:0;padding:4px 0;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}@media print{.std-skip{display:none}}body [style*="blue-dark"] a,.top a,.topbar a,.strip a,footer a,footer .fine a,footer p a{color:#cde2f2!important}main p>a:not([class]),main li>a:not([class]),.w p>a:not([class]),#optinConsent a,footer p a,footer .fine a{text-decoration:underline}</style>
+<script src="/assets/consent.js" defer></script>
 </head>
 <body>
 
