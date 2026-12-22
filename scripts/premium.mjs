@@ -58,7 +58,7 @@ const DOCTOR_PHOTOS = {
 // printed on their caspianhealthcare.in profiles. Also sentence-cases one package line kept in capitals.
 const CAL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6"/><line x1="16" y1="2.5" x2="16" y2="6"/></svg>';
 const EXTRA_DOCS = [
-  ["SA", "https://www.caspianhealthcare.in/doctors/dr-sameer-ahmed", "Dr Mohammad Sameer Ahmed", "Pulmonologist", "About 10 years in practice", "https://www.eka.care/doctor/sameer-ahmed-1785177731", "Book appointment", true],
+  ["SA", "https://www.caspianhealthcare.in/doctors/dr-sameer-ahmed", "Dr Mohammad Sameer Ahmed", "Pulmonologist", "About 10 years in practice", "https://caspian.care/sameer", "Book appointment", true],
   ["IM", "https://www.caspianhealthcare.in/doctors/dr-mohammed-imran", "Dr Mohammed Imran", "Neurosurgeon &amp; Spine Surgeon", "Walk in, Mon to Sat, 4 to 5 pm", "https://www.caspianhealthcare.in/doctors/dr-mohammed-imran", "See clinic hours", false],
 ];
 function addMissingDoctors(html) {

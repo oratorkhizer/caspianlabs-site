@@ -215,7 +215,7 @@ const PACKAGES = [
     fasting: "no",
     idealFor: ["High blood pressure or diabetes", "Chest discomfort, palpitations or breathlessness", "Family history of heart disease", "Fitness clearance before starting exercise"],
     waText: "Hi Caspian Diagnostic Centre, I'd like to book the Heart Health Check (₹999).",
-    ekaLink: "https://www.eka.care/doctor/dr-sayyed-muzammil-physician-cardiologist",
+    ekaLink: "https://caspian.care/muzammil",
     photo: "echo",
     homeCollection: false,
     related: ["t:lipid-profile-test-hyderabad", "t:hba1c-test-hyderabad", "p:senior-citizen-health-checkup-hyderabad", "t:ecg-test-hyderabad", "t:2d-echo-test-hyderabad", "t:troponin-test-hyderabad"]
@@ -543,7 +543,7 @@ const TESTS = [
       ["When can it be done?", "The echo is performed by our cardiologist, so it runs to his clinic hours rather than round the clock like our lab. Message us on WhatsApp and we will give you the next available slot."]
     ],
     homeCollection: false,
-    extLink: "https://www.eka.care/doctor/dr-sayyed-muzammil-physician-cardiologist", extLabel: "Book a cardiologist slot",
+    extLink: "https://caspian.care/muzammil", extLabel: "Book a cardiologist slot",
     related: ["p:heart-health-checkup-hyderabad", "t:ecg-test-hyderabad", "t:lipid-profile-test-hyderabad", "p:senior-citizen-health-checkup-hyderabad"]
   },
   {

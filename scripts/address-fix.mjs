@@ -86,8 +86,8 @@ const INSERTS = [
   ["public/index.html", "faq-unexpected-result", "caspianhealthcare.in</a>.</p></details>\n    </div>",
     "caspianhealthcare.in</a>.</p></details>\n" +
     '      <details class="faq-item" id="faq-unexpected-result"><summary>' + FAQ_Q + "</summary><p>" + withLink(FAQ_A) + "</p></details>\n    </div>"],
-  ["public/index.html", '"name":"' + FAQ_Q + '"', 'book a doctor appointment online on Eka."}}',
-    'book a doctor appointment online on Eka."}},\n    ' +
+  ["public/index.html", '"name":"' + FAQ_Q + '"', 'book a doctor appointment online."}}',
+    'book a doctor appointment online."}},\n    ' +
     JSON.stringify({ "@type": "Question", name: FAQ_Q, acceptedAnswer: { "@type": "Answer", text: plain(FAQ_A) } })],
   ...FAQ_TR.map(([end, q, a]) => ["public/assets/i18n.js", JSON.stringify(q), end + "\n        ]",
     end + ",\n          " + JSON.stringify([q, withLink(a)]).replace('","', '", "') + "\n        ]"]),

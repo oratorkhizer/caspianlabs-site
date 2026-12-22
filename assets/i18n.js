@@ -118,7 +118,7 @@
           ["Psychiatrist", "11 సంవత్సరాల అనుభవం"]
         ],
         book: "అపాయింట్‌మెంట్ బుక్ చేయండి",
-        allLine: "మరో స్పెషలిస్ట్ కావాలా? <a href=\"https://www.eka.care/clinic/caspian-healthcare-1837-39245621\" target=\"_blank\" rel=\"noopener\">Ekaలో అన్ని క్యాస్పియన్ హెల్త్‌కేర్ డాక్టర్లను చూడండి →</a>"
+        allLine: "మరో స్పెషలిస్ట్ కావాలా? <a href=\"https://www.caspianhealthcare.in/doctors\" target=\"_blank\" rel=\"noopener\">అన్ని క్యాస్పియన్ హెల్త్‌కేర్ డాక్టర్లను చూడండి →</a>"
       },
       contact: {
         eyebrow: "సంప్రదించండి",
@@ -392,7 +392,7 @@
           ["Psychiatrist", "11 سال تجربہ"]
         ],
         book: "اپائنٹمنٹ بک کریں",
-        allLine: "کسی اور ماہر کی تلاش ہے؟ <a href=\"https://www.eka.care/clinic/caspian-healthcare-1837-39245621\" target=\"_blank\" rel=\"noopener\">Eka پر تمام کیسپین ہیلتھ کیئر ڈاکٹرز دیکھیں ←</a>"
+        allLine: "کسی اور ماہر کی تلاش ہے؟ <a href=\"https://www.caspianhealthcare.in/doctors\" target=\"_blank\" rel=\"noopener\">تمام کیسپین ہیلتھ کیئر ڈاکٹرز دیکھیں ←</a>"
       },
       contact: {
         eyebrow: "رابطہ کریں",
