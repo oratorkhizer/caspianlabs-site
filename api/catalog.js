@@ -38,8 +38,7 @@ const CODE_MAP = {
   "Blood Sugar — Fasting (FBS)": "G20CB",
   "Blood Sugar — Post Prandial (PPBS)": "G21CB",
   "Blood Sugar — Random (RBS)": "G22CB",
-  "Thyroid Profile (T3 T4 TSH)": "PT07",
-  "Thyroid Panel I (T3 T4 TSH)": "PT07",
+  "Thyroid Profile (T3 T4 TSH)": "Thyroid Profile I",
   "Thyroid Profile II": "PT08",
   "Thyroid Comprehensive Profile": "PT11",
   "TSH (single)": "T49CB",
@@ -48,9 +47,9 @@ const CODE_MAP = {
   "Cardiac Basic Profile": "PC02",
   "Lipid Profile (Cholesterol)": "PL2",
   "Liver Function Test (LFT)": "Liver Function Test; LFT",
-  "Kidney Function Mini Profile (KFT)": "PK1",
+  "Kidney Function Mini Profile (KFT)": "Kidney Function Test (KFT) Basic",
   "Kidney Function Maxi Profile": "PK2",
-  "Electrolyte Profile (Na/K/Cl)": "PE1",
+  "Electrolyte Profile (Na/K/Cl)": "Electrolyte",
   "Ortho Profile": "PO02",
   "Serum Creatinine": "C164CB",
   "Blood Urea": "B46HM",
@@ -59,7 +58,18 @@ const CODE_MAP = {
   "Complete Blood Count (CBC)": "CBC 300",
   "ESR": "E22HM",
   "Anaemia Mini Profile": "PA01",
-  "Iron Deficiency Profile": "PI01",
+  "Iron Deficiency Profile": "iron deficiency profile",
+  "Dengue NS1 Antigen": "D19IS",
+  "Viral Markers": "Viral Markers",
+  "Urine Culture": "urine for culture",
+  "Urine Protein / Creatinine Ratio (UPCR)": "P58CB",
+  "Serum Amylase": "A112CB",
+  "Serum Lipase": "L32CB",
+  "Serum Magnesium": "M02CB",
+  "Serum Zinc": "Z03CB",
+  "APTT": "A17HM",
+  "Total IgE": "I08CB",
+  "Free Testosterone": "T10CB",
   "Serum Ferritin": "F13CB",
   "Thalassemia Screen": "PT25",
   "Blood Group (ABO & Rh)": "B45HM",
@@ -142,10 +152,13 @@ async function getCatalog() {
       const priceRaw = pick(o, ["testAmount", "cost", "price", "rate", "mrp", "MRP", "amount", "testCost", "testRate", "testMRP"]);
       const price = priceRaw !== undefined ? Number(String(priceRaw).replace(/[^\d.]/g, "")) : null;
       if (!Number.isFinite(price) || !(price > 0)) continue;
-      if (name) { const k = String(name).trim().toLowerCase(); if (!byName.has(k)) byName.set(k, price); }
-      if (code) { const k = String(code).trim().toLowerCase(); if (!byCode.has(k)) byCode.set(k, price); }
+      if (name) { const k = String(name).trim().toLowerCase(); if (!(byName.get(k) >= price)) byName.set(k, price); }
+      if (code) { const k = String(code).trim().toLowerCase(); if (!(byCode.get(k) >= price)) byCode.set(k, price); }
       items.push({ name: name ? String(name).trim() : null, code: code ? String(code).trim() : null, price });
     }
+    // Crelio has a few codes twice at two prices (Thyroid Profile I at 600 and at 50): the higher one is the bill rate,
+    // and readers of "items" keep the first they meet, so it goes first.
+    items.sort((a, b) => b.price - a.price);
     return { byName, byCode, items };
   } catch { return null; }
 }

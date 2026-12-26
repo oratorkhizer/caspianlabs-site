@@ -140,9 +140,9 @@ const PACKAGES = [
   {
     slug: "thyroid-profile-test-hyderabad",
     name: "Thyroid Profile (T3, T4, TSH)",
-    price: 470,
+    price: 600,
     tagline: "Complete thyroid check",
-    desc: "Thyroid profile test in Hyderabad at ₹470: T3, T4 and TSH from a single blood sample. Same-day reports on WhatsApp. Free home sample collection above ₹500.",
+    desc: "Thyroid profile test in Hyderabad at ₹600: T3, T4 and TSH from a single blood sample. Same-day reports on WhatsApp. Free home sample collection above ₹500.",
     about: [
       "The thyroid profile measures the three key thyroid numbers, T3, T4 and TSH, from a single blood sample, giving a complete picture of whether your thyroid is underactive (hypothyroid), overactive (hyperthyroid) or normal.",
       "Thyroid problems are extremely common, especially in women, and cause tiredness, weight change, hair fall, irregular periods and mood changes that are easy to miss."
@@ -150,7 +150,7 @@ const PACKAGES = [
     includes: ["T3, Total Tri-iodothyronine", "T4, Total Thyroxine", "TSH, Thyroid Stimulating Hormone"],
     fasting: "no",
     idealFor: ["Tiredness, weight gain or hair fall", "Irregular periods or fertility concerns", "Monitoring thyroid medication (as advised)"],
-    waText: "Hi Caspian Diagnostic Centre, I'd like to book the Thyroid Profile (₹470).",
+    waText: "Hi Caspian Diagnostic Centre, I'd like to book the Thyroid Profile (₹600).",
     related: ["t:tsh-test-hyderabad", "p:full-body-checkup-hyderabad", "t:cbc-test-hyderabad", "t:anti-tpo-test-hyderabad"]
   },
   {
@@ -296,7 +296,7 @@ const TESTS = [
     desc: "TSH test in Hyderabad at ₹350: the standard first screening test for thyroid function. Same-day report on WhatsApp from Caspian Diagnostic Centre, Vijay Nagar.",
     about: [
       "TSH is the single most sensitive screening test for thyroid problems. A high TSH usually points to an underactive thyroid (hypothyroidism); a low TSH to an overactive one (hyperthyroidism).",
-      "If your TSH is abnormal, your doctor may follow up with the full thyroid profile (T3, T4 and TSH), available here at ₹470."
+      "If your TSH is abnormal, your doctor may follow up with the full thyroid profile (T3, T4 and TSH), available here at ₹600."
     ],
     whoShould: ["Tiredness, weight change or hair fall", "Monitoring thyroid medication doses", "Fertility or menstrual irregularity workup"],
     related: ["p:thyroid-profile-test-hyderabad", "t:cbc-test-hyderabad", "t:anti-tpo-test-hyderabad", "t:prolactin-test-hyderabad"]
@@ -322,8 +322,8 @@ const TESTS = [
     related: ["t:kidney-function-test-hyderabad", "p:full-body-checkup-hyderabad", "t:cbc-test-hyderabad", "t:lipid-profile-test-hyderabad", "p:metabolic-wellness", "t:hbsag-test-hyderabad", "t:pt-inr-test-hyderabad"]
   },
   {
-    slug: "kidney-function-test-hyderabad", seoName: "KFT Test", name: "Kidney Function Test (KFT)", short: "KFT", price: 400, sample: "Blood", fasting: "confirm",
-    desc: "Kidney function test (KFT) in Hyderabad at ₹400: urea, creatinine and electrolytes (sodium, potassium, chloride). Same-day report. Free home collection above ₹500.",
+    slug: "kidney-function-test-hyderabad", seoName: "KFT Test", name: "Kidney Function Test (KFT)", short: "KFT", price: 650, sample: "Blood", fasting: "confirm",
+    desc: "Kidney function test (KFT) in Hyderabad at ₹650: urea, creatinine and electrolytes (sodium, potassium, chloride). Same-day report. Free home collection above ₹500.",
     about: [
       "The KFT panel measures urea, creatinine and key electrolytes (sodium, potassium, chloride), the standard screen of how well your kidneys are filtering waste and balancing salts.",
       "Diabetes and high blood pressure are the two biggest causes of kidney damage in India, and early damage is silent, which is why regular KFT screening matters for anyone with either condition."
@@ -487,8 +487,8 @@ const TESTS = [
     related: ["t:dengue-test-hyderabad", "t:malaria-test-hyderabad", "t:crp-test-hyderabad", "t:esr-test-hyderabad", "t:stool-routine-test-hyderabad"]
   },
   {
-    slug: "electrolytes-test-hyderabad", name: "Electrolyte Profile (Na / K / Cl)", short: "Electrolytes", price: 200, sample: "Blood", fasting: "no",
-    desc: "Serum electrolytes test in Hyderabad at ₹200: sodium, potassium and chloride levels. Important for elders, BP patients and dehydration. Same-day report.",
+    slug: "electrolytes-test-hyderabad", name: "Electrolyte Profile (Na / K / Cl)", short: "Electrolytes", price: 350, sample: "Blood", fasting: "no",
+    desc: "Serum electrolytes test in Hyderabad at ₹350: sodium, potassium and chloride levels. Important for elders, BP patients and dehydration. Same-day report.",
     about: [
       "The electrolyte panel measures sodium, potassium and chloride, salts that keep your heart rhythm, nerves and fluid balance working. Imbalances are common with vomiting, diarrhoea, kidney problems and certain BP medicines (diuretics).",
       "Low sodium in particular is a frequent, under-recognised cause of weakness and confusion in elders."
@@ -1441,7 +1441,7 @@ function renderHub(kind) {
   const items = isTests ? TESTS : PACKAGES;
   const title = isTests ? "Blood Test Prices in Hyderabad: All Tests | Caspian Labs" : "Health Checkup Packages in Hyderabad with Prices | Caspian Labs";
   const desc = isTests
-    ? "Blood test price list at Caspian Diagnostic Centre, Vijay Nagar Colony, Hyderabad: CBC ₹350, HbA1c ₹600, thyroid ₹470, lipid ₹650, vitamin D ₹1,350 and more. Open 24/7, home collection, book and pay online."
+    ? "Blood test price list at Caspian Diagnostic Centre, Vijay Nagar Colony, Hyderabad: CBC ₹350, HbA1c ₹600, thyroid ₹600, lipid ₹650, vitamin D ₹1,350 and more. Open 24/7, home collection, book and pay online."
     : "Full body checkup ₹1,795, essential checkup ₹899, diabetes screening ₹899, heart health ₹999, senior citizen and women's packages. Caspian Diagnostic Centre, Hyderabad. Open 24/7, home collection, book online.";
   const li = items.map(x => `<li><a href="/${isTests ? "tests" : "packages"}/${x.slug}">${esc(x.name)}</a><div class="hp">${inr(x.price)}</div><div class="hs">${esc(isTests ? (x.fasting === "yes" ? "Fasting required" : x.fasting === "no" ? "No fasting" : "Preparation varies") : x.tagline)}</div></li>`).join("");
   const body = `<div class="card">

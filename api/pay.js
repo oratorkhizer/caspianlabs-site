@@ -68,8 +68,7 @@ const CODE_MAP = {
   "Blood Sugar — Fasting (FBS)": { code: "G20CB", type: "test" },
   "Blood Sugar — Post Prandial (PPBS)": { code: "G21CB", type: "test" },
   "Blood Sugar — Random (RBS)": { code: "G22CB", type: "test" },
-  "Thyroid Profile (T3 T4 TSH)": { code: "PT07", type: "profile" },
-  "Thyroid Panel I (T3 T4 TSH)": { code: "PT07", type: "profile" },
+  "Thyroid Profile (T3 T4 TSH)": { code: "Thyroid Profile I", type: "test" },
   "Thyroid Profile II": { code: "PT08", type: "profile" },
   "Thyroid Comprehensive Profile": { code: "PT11", type: "profile" },
   "TSH (single)": { code: "T49CB", type: "test" },
@@ -78,9 +77,9 @@ const CODE_MAP = {
   "Cardiac Basic Profile": { code: "PC02", type: "profile" },
   "Lipid Profile (Cholesterol)": { code: "PL2", type: "profile" },
   "Liver Function Test (LFT)": { code: "Liver Function Test; LFT", type: "test" },
-  "Kidney Function Mini Profile (KFT)": { code: "PK1", type: "profile" },
+  "Kidney Function Mini Profile (KFT)": { code: "Kidney Function Test (KFT) Basic", type: "test" },
   "Kidney Function Maxi Profile": { code: "PK2", type: "profile" },
-  "Electrolyte Profile (Na/K/Cl)": { code: "PE1", type: "profile" },
+  "Electrolyte Profile (Na/K/Cl)": { code: "Electrolyte", type: "test" },
   "Ortho Profile": { code: "PO02", type: "profile" },
   "Serum Creatinine": { code: "C164CB", type: "test" },
   "Blood Urea": { code: "B46HM", type: "test" },
@@ -89,7 +88,18 @@ const CODE_MAP = {
   "Complete Blood Count (CBC)": { code: "CBC 300", type: "test" },
   "ESR": { code: "E22HM", type: "test" },
   "Anaemia Mini Profile": { code: "PA01", type: "profile" },
-  "Iron Deficiency Profile": { code: "PI01", type: "profile" },
+  "Iron Deficiency Profile": { code: "iron deficiency profile", type: "profile" },
+  "Dengue NS1 Antigen": { code: "D19IS", type: "test" },
+  "Viral Markers": { code: "Viral Markers", type: "test" },
+  "Urine Culture": { code: "urine for culture", type: "test" },
+  "Urine Protein / Creatinine Ratio (UPCR)": { code: "P58CB", type: "test" },
+  "Serum Amylase": { code: "A112CB", type: "test" },
+  "Serum Lipase": { code: "L32CB", type: "test" },
+  "Serum Magnesium": { code: "M02CB", type: "test" },
+  "Serum Zinc": { code: "Z03CB", type: "test" },
+  "APTT": { code: "A17HM", type: "test" },
+  "Total IgE": { code: "I08CB", type: "test" },
+  "Free Testosterone": { code: "T10CB", type: "test" },
   "Serum Ferritin": { code: "F13CB", type: "test" },
   "Thalassemia Screen": { code: "PT25", type: "profile" },
   "Blood Group (ABO & Rh)": { code: "B45HM", type: "test" },
@@ -571,8 +581,8 @@ async function getCatalog() {
       const priceRaw = pick(o, ["testAmount", "cost", "price", "rate", "mrp", "MRP", "amount", "testCost", "testRate", "testMRP"]);
       const price = priceRaw !== undefined ? Number(String(priceRaw).replace(/[^\d.]/g, "")) : null;
       if (!Number.isFinite(price) || !(price > 0)) continue;
-      if (name) { const k = String(name).trim().toLowerCase(); if (!byName.has(k)) byName.set(k, price); }
-      if (code) { const k = String(code).trim().toLowerCase(); if (!byCode.has(k)) byCode.set(k, price); }
+      if (name) { const k = String(name).trim().toLowerCase(); if (!(byName.get(k) >= price)) byName.set(k, price); }
+      if (code) { const k = String(code).trim().toLowerCase(); if (!(byCode.get(k) >= price)) byCode.set(k, price); }
     }
     _cat = { byName, byCode }; _catAt = Date.now();
     return _cat;
