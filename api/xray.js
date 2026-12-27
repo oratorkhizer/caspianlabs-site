@@ -3,6 +3,7 @@
 // /tests/x-ray-hyderabad redirect here).
 // Source of truth for prices: Dr Khizer's final radiology list, 9 Oct 2026
 // (63 tests: 1 view Rs 350, 2 views Rs 600, 3 views Rs 850, 4 views Rs 1,200).
+// Exception: Bone age X-ray (XR-BAGE) is Rs 600 though it is one view (Dr Khizer, 27 Dec 2026).
 // X-ray is not in the Crelio CODE_MAP, so every "Book" button goes to WhatsApp.
 //
 // NOTE: keep "/x-ray" in api/sitemap.js in sync.
@@ -72,7 +73,7 @@ const GROUPS = [
     ["XR-HD1", "Hand, PA or Oblique", "Hand pain or swelling", 1, 350, "hand"],
     ["XR-HD2", "Hand, PA and Oblique", "Hand injury, finger joint arthritis", 2, 600, "hand"],
     ["XR-HDB", "Both hands, PA", "Rheumatoid arthritis, joint swelling in both hands", 2, 600, "hand both rheumatoid"],
-    ["XR-BAGE", "Bone age, left hand and wrist PA", "Child's growth: short or tall stature, early or late puberty", 1, 350, "bone age child growth height paediatric"],
+    ["XR-BAGE", "Bone age, left hand and wrist PA", "Child's growth: short or tall stature, early or late puberty", 1, 600, "bone age child growth height paediatric"],
     ["XR-FNG", "Finger, PA and Lateral", "Finger injury", 2, 350, "finger"]
   ]],
   ["Thigh, knee and leg", [
